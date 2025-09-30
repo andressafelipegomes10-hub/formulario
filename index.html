@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device">
+    <title>formulario</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>CADASTRO</h2>
+        <form id="my-form" action="">
+            <div class="input-group">
+                <label for="nome">Nome</label>
+                <input type="text" placeholder="Ditige seu nome" id="nome" required>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" placeholder="Digite seu email" id="email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="CPF">CPF</label>
+                <input type="numero" id="CPF" placeholder="Digite seu CPF" required minlength="11">
+            </div>
+
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" placeholder="Digite sua Senha" required minlength="6" required maxlength="6">
+
+
+
+            </div>
+            <button type="submit">Cadastrar</button>
+            <p class="message">Cadastro realizado com sucesso!</p>
+
+        </form>
+
+    </div>
+
+    <script>
+        const form = document.getElementById('my-form');
+        const successMsg = document.getElementById('successMsg');
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const nome = document.getElementById("nome").value.trim();
+            const email = dcument.getElementById("email").value.trim();
+            const senha = document.getElementById("senha").value.trim();
+            const CPF = document.getElementById("CPF").value.trim();
+            
+
+            if (nome === "" || email === "" || senha === "" || CPF === ""); {
+                alert("Por favor preeencha todos os campos! ");
+                return;
+            }
+            if (senha.length < 6){
+                alert("A senha deve ter pelo menos 6 caracteres...");
+                return;
+            }
+
+            if (CPF.length < 11) {
+                alert("O CPF deve ter pelo enos 11 caracteres...");
+                return;
+            }
+        
+
+            soccessMsg.style.display = "block";
+            form.reset();
+        });
+
+    </script>
+</body>
+
+</html>
